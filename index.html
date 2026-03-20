@@ -1,582 +1,789 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Our List 💕</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our List 💕</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
 
-  <style>
-    :root {
-      --him: #c2185b;
-      --him-light: #fce4ec;
-      --him-mid: #e91e63;
-      --her: #1565c0;
-      --her-light: #e3f2fd;
-      --her-mid: #1976d2;
-      --bg: #fafaf8;
-      --card: #ffffff;
-      --border: #eeece8;
-      --text: #1a1a18;
-      --muted: #8a8880;
-      --done-text: #bbb;
-      --shadow: 0 2px 16px rgba(0,0,0,0.07);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      min-height: 100vh;
-      color: var(--text);
-    }
-
-    /* ── Header ── */
-    .top {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 20px 0;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      box-shadow: var(--shadow);
-    }
-
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      font-weight: 500;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .title span { font-size: 1.3rem; }
-
-    .status-pill {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 99px;
-      background: #e8f5e9;
-      color: #2e7d32;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-    }
-    .status-pill.offline { background: #fce4ec; color: #c62828; }
-
-    /* Who am I toggle */
-    .who-toggle {
-      display: flex;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .who-btn {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      background: transparent;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-      color: var(--muted);
-    }
-    .who-btn.active-him { background: var(--him-light); color: var(--him); }
-    .who-btn.active-her { background: var(--her-light); color: var(--her); }
-
-    /* ── Main ── */
-    .main { max-width: 600px; margin: 0 auto; padding: 20px 16px 100px; }
-
-    /* Add task */
-    .add-box {
-      background: var(--card);
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      padding: 14px 16px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-    }
-    .add-box input {
-      flex: 1;
-      border: none;
-      outline: none;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      background: transparent;
-      color: var(--text);
-    }
-    .add-box input::placeholder { color: var(--muted); }
-    .add-btn {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      border: none;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
-      font-size: 20px;
-      line-height: 1;
-      color: white;
-      flex-shrink: 0;
-      transition: transform 0.15s, opacity 0.15s;
-    }
-    .add-btn:hover { transform: scale(1.1); }
-    .add-btn:active { transform: scale(0.95); }
-    .add-btn.him { background: var(--him-mid); }
-    .add-btn.her { background: var(--her-mid); }
-
-    /* Filters */
-    .filters {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .f-btn {
-      padding: 5px 14px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      color: var(--muted);
-      transition: all 0.15s;
-      font-family: 'DM Sans', sans-serif;
-    }
-    .f-btn:hover { border-color: #ccc; color: var(--text); }
-    .f-btn.on { background: var(--text); color: white; border-color: var(--text); }
-
-    /* Section label */
-    .section-head {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 500;
-      margin-bottom: 8px;
-      padding-left: 2px;
-    }
-
-    /* Todo items */
-    .todo-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
-
-    .todo-item {
-      background: var(--card);
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      padding: 13px 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      transition: box-shadow 0.2s, border-color 0.2s;
-      animation: slideIn 0.2s ease;
-    }
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .todo-item:hover { box-shadow: var(--shadow); }
-    .todo-item.done-item { opacity: 0.65; }
-
-    .check-wrap { padding-top: 1px; flex-shrink: 0; }
-    .check {
-      width: 20px; height: 20px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.2s;
-      background: white;
-    }
-    .check:hover { border-color: #aaa; }
-    .check.him-done { background: var(--him); border-color: var(--him); }
-    .check.her-done { background: var(--her); border-color: var(--her); }
-    .check svg { display: none; }
-    .check.him-done svg, .check.her-done svg { display: block; }
-
-    .item-body { flex: 1; min-width: 0; }
-    .item-text {
-      font-size: 14px;
-      line-height: 1.45;
-      color: var(--text);
-      word-break: break-word;
-    }
-    .item-text.done-text { text-decoration: line-through; color: var(--done-text); }
-    .item-edit {
-      width: 100%;
-      border: none;
-      border-bottom: 1.5px solid #ddd;
-      outline: none;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 14px;
-      color: var(--text);
-      background: transparent;
-      padding: 0 0 2px;
-    }
-    .item-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-    }
-    .owner-badge {
-      font-size: 10px;
-      font-weight: 500;
-      padding: 2px 7px;
-      border-radius: 99px;
-      letter-spacing: 0.03em;
-    }
-    .badge-him { background: var(--him-light); color: var(--him); }
-    .badge-her { background: var(--her-light); color: var(--her); }
-    .item-time { font-size: 10px; color: var(--muted); }
-
-    .item-actions {
-      display: flex; gap: 4px; flex-shrink: 0;
-      opacity: 0;
-      transition: opacity 0.15s;
-    }
-    .todo-item:hover .item-actions { opacity: 1; }
-    .ia-btn {
-      width: 30px; height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: transparent;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 14px;
-      color: var(--muted);
-      transition: all 0.15s;
-    }
-    .ia-btn:hover { background: var(--bg); color: var(--text); }
-    .ia-btn.danger:hover { background: #fce4ec; color: var(--him); border-color: #f8bbd0; }
-    .ia-btn.save-btn { color: #2e7d32; border-color: #a5d6a7; }
-
-    /* Empty */
-    .empty {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .empty-icon { font-size: 36px; margin-bottom: 10px; }
-
-    /* Stats bar */
-    .stats {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      background: var(--card);
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-top: 8px;
-    }
-    .stat-item { text-align: center; }
-    .stat-num { font-size: 18px; font-weight: 500; }
-    .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
-    .stat-divider { width: 1px; height: 30px; background: var(--border); }
-
-    .clear-done {
-      width: 100%;
-      margin-top: 10px;
-      padding: 10px;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      background: transparent;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 12px;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .clear-done:hover { background: #fff5f5; color: var(--him); border-color: #f8bbd0; }
-
-    /* Loading */
-    .loading { text-align: center; padding: 40px; color: var(--muted); font-size: 14px; }
-    .spinner { display: inline-block; width: 20px; height: 20px; border: 2px solid var(--border); border-top-color: var(--him); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 10px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-
-  </style>
-</head>
-<body>
-
-<!-- MAIN APP -->
-<div id="app">
-  <div class="top">
-    <div class="top-row" style="max-width:600px;margin:0 auto;">
-      <div class="title"><span>💕</span> Our List</div>
-      <div class="status-pill" id="status-pill">Connecting…</div>
-    </div>
-    <div style="max-width:600px;margin:0 auto;">
-      <div class="who-toggle">
-        <button class="who-btn active-him" id="btn-him" onclick="setUser('him')">💙 Him</button>
-        <button class="who-btn" id="btn-her" onclick="setUser('her')">🩷 Her</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="main">
-    <!-- Add -->
-    <div class="add-box">
-      <input id="new-task" type="text" placeholder="Add something to our list…" onkeydown="if(event.key==='Enter')addTask()" />
-      <button class="add-btn him" id="add-btn" onclick="addTask()">+</button>
-    </div>
-
-    <!-- Filters -->
-    <div class="filters">
-      <button class="f-btn on" onclick="setFilter('all',this)">All</button>
-      <button class="f-btn" onclick="setFilter('him',this)">His</button>
-      <button class="f-btn" onclick="setFilter('her',this)">Hers</button>
-      <button class="f-btn" onclick="setFilter('open',this)">Open</button>
-      <button class="f-btn" onclick="setFilter('done',this)">Done</button>
-    </div>
-
-    <!-- List -->
-    <div id="list-container">
-      <div class="loading"><div class="spinner"></div><br>Loading your list…</div>
-    </div>
-
-    <!-- Stats -->
-    <div class="stats" id="stats" style="display:none;">
-      <div class="stat-item">
-        <div class="stat-num" id="stat-total">0</div>
-        <div class="stat-label">Total</div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <div class="stat-num" id="stat-open">0</div>
-        <div class="stat-label">Open</div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <div class="stat-num" id="stat-done">0</div>
-        <div class="stat-label">Done</div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <div class="stat-num" id="stat-him" style="color:var(--him)">0</div>
-        <div class="stat-label">His</div>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <div class="stat-num" id="stat-her" style="color:var(--her)">0</div>
-        <div class="stat-label">Hers</div>
-      </div>
-    </div>
-
-    <button class="clear-done" onclick="clearDone()">🗑 Clear all completed tasks</button>
-  </div>
-</div>
-
-<script>
-  // ── State ──
-  let currentUser = 'him';
-  let currentFilter = 'all';
-  let todos = {};
-  let editingId = null;
-  let DB_URL = '';
-
-  // ── Init ──
-  function initApp() {
-    DB_URL = 'https://test-ff98d-default-rtdb.firebaseio.com';
-    startSync();
-  }
-
-  // ── Firebase REST helpers ──
-  async function fbGet() {
-    try {
-      const r = await fetch(DB_URL + '/todos.json');
-      return r.ok ? await r.json() : null;
-    } catch(e) { return null; }
-  }
-  async function fbSet(path, data) {
-    const r = await fetch(DB_URL + '/todos/' + path + '.json', {
-      method: 'PUT',
-      body: JSON.stringify(data)
-    });
-    return r.ok;
-  }
-  async function fbDelete(path) {
-    await fetch(DB_URL + '/todos/' + path + '.json', { method: 'DELETE' });
-  }
-  async function fbPatch(path, data) {
-    await fetch(DB_URL + '/todos/' + path + '.json', {
-      method: 'PATCH',
-      body: JSON.stringify(data)
-    });
-  }
-
-  // ── Real-time sync via SSE ──
-  let evtSource = null;
-  function startSync() {
-    if (evtSource) evtSource.close();
-    evtSource = new EventSource(DB_URL + '/todos.json');
-    evtSource.addEventListener('put', e => {
-      const d = JSON.parse(e.data);
-      if (d.path === '/') {
-        todos = d.data || {};
-      } else {
-        const key = d.path.replace('/', '');
-        if (d.data === null) delete todos[key];
-        else todos[key] = d.data;
+    <style>
+      :root {
+        --her: #c2185b;
+        --her-light: #fce4ec;
+        --her-mid: #e91e63;
+        --him: #1565c0;
+        --him-light: #e3f2fd;
+        --him-mid: #1976d2;
+        --bg: #fafaf8;
+        --card: #ffffff;
+        --border: #eeece8;
+        --text: #1a1a18;
+        --muted: #8a8880;
+        --done-text: #bbb;
+        --shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
       }
-      render();
-      setPill(true);
-    });
-    evtSource.onerror = () => setPill(false);
-    evtSource.onopen  = () => setPill(true);
-  }
 
-  function setPill(ok) {
-    const p = document.getElementById('status-pill');
-    p.textContent = ok ? 'Live ●' : 'Offline';
-    p.className = 'status-pill' + (ok ? '' : ' offline');
-  }
-
-  // ── User toggle ──
-  function setUser(u) {
-    currentUser = u;
-    document.getElementById('btn-him').className = 'who-btn' + (u === 'him' ? ' active-him' : '');
-    document.getElementById('btn-her').className = 'who-btn' + (u === 'her' ? ' active-her' : '');
-    const btn = document.getElementById('add-btn');
-    btn.className = 'add-btn ' + (u === 'him' ? 'him' : 'her');
-  }
-
-  // ── Filter ──
-  function setFilter(f, btn) {
-    currentFilter = f;
-    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    render();
-  }
-
-  // ── Add ──
-  async function addTask() {
-    const inp = document.getElementById('new-task');
-    const text = inp.value.trim();
-    if (!text) return;
-    const id = Date.now().toString();
-    const task = { text, owner: currentUser, done: false, ts: id };
-    inp.value = '';
-    await fbSet(id, task);
-  }
-
-  // ── Toggle done ──
-  async function toggle(id) {
-    const t = todos[id];
-    if (!t) return;
-    await fbPatch(id, { done: !t.done });
-  }
-
-  // ── Edit ──
-  function startEdit(id) {
-    editingId = id;
-    render();
-    setTimeout(() => {
-      const inp = document.getElementById('edit-' + id);
-      if (inp) { inp.focus(); inp.select(); }
-    }, 30);
-  }
-  async function saveEdit(id) {
-    const inp = document.getElementById('edit-' + id);
-    if (inp) {
-      const text = inp.value.trim();
-      if (text) await fbPatch(id, { text });
-    }
-    editingId = null;
-    render();
-  }
-
-  // ── Delete ──
-  async function remove(id) {
-    await fbDelete(id);
-  }
-
-  // ── Clear done ──
-  async function clearDone() {
-    const keys = Object.keys(todos).filter(k => todos[k].done);
-    await Promise.all(keys.map(k => fbDelete(k)));
-  }
-
-  // ── Render ──
-  function render() {
-    const all = Object.entries(todos).map(([id, t]) => ({ id, ...t }))
-      .sort((a, b) => b.ts - a.ts);
-
-    const visible = all.filter(t => {
-      if (currentFilter === 'him')  return t.owner === 'him';
-      if (currentFilter === 'her')  return t.owner === 'her';
-      if (currentFilter === 'open') return !t.done;
-      if (currentFilter === 'done') return t.done;
-      return true;
-    });
-
-    const container = document.getElementById('list-container');
-
-    if (!visible.length) {
-      container.innerHTML = `<div class="empty"><div class="empty-icon">✨</div>Nothing here yet — add something!</div>`;
-    } else {
-      const open = visible.filter(t => !t.done);
-      const done = visible.filter(t => t.done);
-
-      let html = '';
-      if (open.length) {
-        html += `<div class="section-head">To do (${open.length})</div><div class="todo-list">`;
-        html += open.map(t => itemHTML(t)).join('');
-        html += '</div>';
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
-      if (done.length) {
-        html += `<div class="section-head" style="margin-top:16px;">Done (${done.length})</div><div class="todo-list">`;
-        html += done.map(t => itemHTML(t)).join('');
-        html += '</div>';
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        min-height: 100vh;
+        color: var(--text);
       }
-      container.innerHTML = html;
-    }
 
-    // Stats
-    document.getElementById('stats').style.display = all.length ? 'flex' : 'none';
-    document.getElementById('stat-total').textContent = all.length;
-    document.getElementById('stat-open').textContent  = all.filter(t=>!t.done).length;
-    document.getElementById('stat-done').textContent  = all.filter(t=>t.done).length;
-    document.getElementById('stat-him').textContent   = all.filter(t=>t.owner==='him').length;
-    document.getElementById('stat-her').textContent   = all.filter(t=>t.owner==='her').length;
-  }
+      /* ── Header ── */
+      .top {
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 20px 20px 0;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: var(--shadow);
+      }
 
-  function itemHTML(t) {
-    const isEditing = editingId === t.id;
-    const doneClass = t.done ? ' done-item' : '';
-    const checkClass = t.done ? (t.owner === 'him' ? ' him-done' : ' her-done') : '';
-    const textClass = t.done ? ' done-text' : '';
-    const badgeClass = t.owner === 'him' ? 'badge-him' : 'badge-her';
-    const ownerLabel = t.owner === 'him' ? 'Him' : 'Her';
-    const date = new Date(parseInt(t.ts)).toLocaleDateString('en-US', {month:'short', day:'numeric'});
+      .top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
 
-    const textPart = isEditing
-      ? `<input class="item-edit" id="edit-${t.id}" value="${(t.text||'').replace(/"/g,'&quot;')}"
+      .title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 5px;
+      }
+      .title span {
+        font-size: 1.3rem;
+      }
+
+      .status-pill {
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 99px;
+        background: #e8f5e9;
+        color: #2e7d32;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+      }
+      .status-pill.offline {
+        background: #fce4ec;
+        color: #c62828;
+      }
+
+      /* Who am I toggle */
+      .who-toggle {
+        display: flex;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1.5px solid var(--border);
+        margin-bottom: 16px;
+      }
+      .who-btn {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        background: transparent;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: var(--muted);
+      }
+      .who-btn.active-him {
+        background: var(--him-light);
+        color: var(--him);
+      }
+      .who-btn.active-her {
+        background: var(--her-light);
+        color: var(--her);
+      }
+
+      /* ── Main ── */
+      .main {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px 16px 100px;
+      }
+
+      /* Add task */
+      .add-box {
+        background: var(--card);
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        padding: 14px 16px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+      }
+      .add-box input {
+        flex: 1;
+        border: none;
+        outline: none;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        background: transparent;
+        color: var(--text);
+      }
+      .add-box input::placeholder {
+        color: var(--muted);
+      }
+      .add-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 20px;
+        line-height: 1;
+        color: white;
+        flex-shrink: 0;
+        transition: transform 0.15s, opacity 0.15s;
+      }
+      .add-btn:hover {
+        transform: scale(1.1);
+      }
+      .add-btn:active {
+        transform: scale(0.95);
+      }
+      .add-btn.him {
+        background: var(--him-mid);
+      }
+      .add-btn.her {
+        background: var(--her-mid);
+      }
+
+      /* Filters */
+      .filters {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .f-btn {
+        padding: 5px 14px;
+        border-radius: 99px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        color: var(--muted);
+        transition: all 0.15s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .f-btn:hover {
+        border-color: #ccc;
+        color: var(--text);
+      }
+      .f-btn.on {
+        background: var(--text);
+        color: white;
+        border-color: var(--text);
+      }
+
+      /* Section label */
+      .section-head {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        font-weight: 500;
+        margin-bottom: 8px;
+        padding-left: 2px;
+      }
+
+      /* Todo items */
+      .todo-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .todo-item {
+        background: var(--card);
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        padding: 13px 14px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        transition: box-shadow 0.2s, border-color 0.2s;
+        animation: slideIn 0.2s ease;
+      }
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .todo-item:hover {
+        box-shadow: var(--shadow);
+      }
+      .todo-item.done-item {
+        opacity: 0.65;
+      }
+
+      .check-wrap {
+        padding-top: 1px;
+        flex-shrink: 0;
+      }
+      .check {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        background: white;
+      }
+      .check:hover {
+        border-color: #aaa;
+      }
+      .check.him-done {
+        background: var(--him);
+        border-color: var(--him);
+      }
+      .check.her-done {
+        background: var(--her);
+        border-color: var(--her);
+      }
+      .check svg {
+        display: none;
+      }
+      .check.him-done svg,
+      .check.her-done svg {
+        display: block;
+      }
+
+      .item-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .item-text {
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--text);
+        word-break: break-word;
+      }
+      .item-text.done-text {
+        text-decoration: line-through;
+        color: var(--done-text);
+      }
+      .item-edit {
+        width: 100%;
+        border: none;
+        border-bottom: 1.5px solid #ddd;
+        outline: none;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        color: var(--text);
+        background: transparent;
+        padding: 0 0 2px;
+      }
+      .item-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 4px;
+      }
+      .owner-badge {
+        font-size: 10px;
+        font-weight: 500;
+        padding: 2px 7px;
+        border-radius: 99px;
+        letter-spacing: 0.03em;
+      }
+      .badge-him {
+        background: var(--him-light);
+        color: var(--him);
+      }
+      .badge-her {
+        background: var(--her-light);
+        color: var(--her);
+      }
+      .item-time {
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      .item-actions {
+        display: flex;
+        gap: 4px;
+        flex-shrink: 0;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .todo-item:hover .item-actions {
+        opacity: 1;
+      }
+      .ia-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: transparent;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        color: var(--muted);
+        transition: all 0.15s;
+      }
+      .ia-btn:hover {
+        background: var(--bg);
+        color: var(--text);
+      }
+      .ia-btn.danger:hover {
+        background: #fce4ec;
+        color: var(--him);
+        border-color: #f8bbd0;
+      }
+      .ia-btn.save-btn {
+        color: #2e7d32;
+        border-color: #a5d6a7;
+      }
+
+      /* Empty */
+      .empty {
+        text-align: center;
+        padding: 40px 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .empty-icon {
+        font-size: 36px;
+        margin-bottom: 10px;
+      }
+
+      /* Stats bar */
+      .stats {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        background: var(--card);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        margin-top: 8px;
+      }
+      .stat-item {
+        text-align: center;
+      }
+      .stat-num {
+        font-size: 18px;
+        font-weight: 500;
+      }
+      .stat-label {
+        font-size: 10px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 2px;
+      }
+      .stat-divider {
+        width: 1px;
+        height: 30px;
+        background: var(--border);
+      }
+
+      .clear-done {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        background: transparent;
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .clear-done:hover {
+        background: #fff5f5;
+        color: var(--him);
+        border-color: #f8bbd0;
+      }
+
+      /* Loading */
+      .loading {
+        text-align: center;
+        padding: 40px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .spinner {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--border);
+        border-top-color: var(--him);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-bottom: 10px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- MAIN APP -->
+    <div id="app">
+      <div class="top">
+        <div class="top-row" style="max-width: 600px; margin: 0 auto">
+          <div class="title"><span>💕</span> Our List</div>
+          <div class="status-pill" id="status-pill">Connecting…</div>
+        </div>
+        <div style="max-width: 600px; margin: 0 auto">
+          <div class="who-toggle">
+            <button
+              class="who-btn active-him"
+              id="btn-him"
+              onclick="setUser('him')"
+            >
+              💙 Mahmoud
+            </button>
+            <button class="who-btn" id="btn-her" onclick="setUser('her')">
+              💗 Mawadaty
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="main">
+        <!-- Add -->
+        <div class="add-box">
+          <input
+            id="new-task"
+            type="text"
+            placeholder="Add something to our list…"
+            onkeydown="if(event.key==='Enter')addTask()"
+          />
+          <button class="add-btn him" id="add-btn" onclick="addTask()">
+            +
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <button class="f-btn on" onclick="setFilter('all',this)">All</button>
+          <button class="f-btn" onclick="setFilter('him',this)">His</button>
+          <button class="f-btn" onclick="setFilter('her',this)">Hers</button>
+          <button class="f-btn" onclick="setFilter('open',this)">Open</button>
+          <button class="f-btn" onclick="setFilter('done',this)">Done</button>
+        </div>
+
+        <!-- List -->
+        <div id="list-container">
+          <div class="loading">
+            <div class="spinner"></div>
+            <br />Loading your list…
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats" id="stats" style="display: none">
+          <div class="stat-item">
+            <div class="stat-num" id="stat-total">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-open">0</div>
+            <div class="stat-label">Open</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-done">0</div>
+            <div class="stat-label">Done</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-him" style="color: var(--him)">
+              0
+            </div>
+            <div class="stat-label">His</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-her" style="color: var(--her)">
+              0
+            </div>
+            <div class="stat-label">Hers</div>
+          </div>
+        </div>
+
+        <button class="clear-done" onclick="clearDone()">
+          🗑 Clear all completed tasks
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // ── State ──
+      let currentUser = "him";
+      let currentFilter = "all";
+      let todos = {};
+      let editingId = null;
+      let DB_URL = "";
+
+      // ── Init ──
+      function initApp() {
+        DB_URL = "https://test-ff98d-default-rtdb.firebaseio.com";
+        startSync();
+      }
+
+      // ── Firebase REST helpers ──
+      async function fbGet() {
+        try {
+          const r = await fetch(DB_URL + "/todos.json");
+          return r.ok ? await r.json() : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      async function fbSet(path, data) {
+        const r = await fetch(DB_URL + "/todos/" + path + ".json", {
+          method: "PUT",
+          body: JSON.stringify(data),
+        });
+        return r.ok;
+      }
+      async function fbDelete(path) {
+        await fetch(DB_URL + "/todos/" + path + ".json", { method: "DELETE" });
+      }
+      async function fbPatch(path, data) {
+        await fetch(DB_URL + "/todos/" + path + ".json", {
+          method: "PATCH",
+          body: JSON.stringify(data),
+        });
+      }
+
+      // ── Real-time sync via SSE ──
+      let evtSource = null;
+      function startSync() {
+        if (evtSource) evtSource.close();
+        evtSource = new EventSource(DB_URL + "/todos.json");
+        evtSource.addEventListener("put", (e) => {
+          const d = JSON.parse(e.data);
+          if (d.path === "/") {
+            todos = d.data || {};
+          } else {
+            const key = d.path.replace("/", "");
+            if (d.data === null) delete todos[key];
+            else todos[key] = d.data;
+          }
+          render();
+          setPill(true);
+        });
+        evtSource.onerror = () => setPill(false);
+        evtSource.onopen = () => setPill(true);
+      }
+
+      function setPill(ok) {
+        const p = document.getElementById("status-pill");
+        p.textContent = ok ? "Live ●" : "Offline";
+        p.className = "status-pill" + (ok ? "" : " offline");
+      }
+
+      // ── User toggle ──
+      function setUser(u) {
+        currentUser = u;
+        document.getElementById("btn-him").className =
+          "who-btn" + (u === "him" ? " active-him" : "");
+        document.getElementById("btn-her").className =
+          "who-btn" + (u === "her" ? " active-her" : "");
+        const btn = document.getElementById("add-btn");
+        btn.className = "add-btn " + (u === "him" ? "him" : "her");
+      }
+
+      // ── Filter ──
+      function setFilter(f, btn) {
+        currentFilter = f;
+        document
+          .querySelectorAll(".f-btn")
+          .forEach((b) => b.classList.remove("on"));
+        btn.classList.add("on");
+        render();
+      }
+
+      // ── Add ──
+      async function addTask() {
+        const inp = document.getElementById("new-task");
+        const text = inp.value.trim();
+        if (!text) return;
+        const id = Date.now().toString();
+        const task = { text, owner: currentUser, done: false, ts: id };
+        inp.value = "";
+        todos[id] = task;
+        render();
+        fbSet(id, task);
+      }
+
+      // ── Toggle done ──
+      async function toggle(id) {
+        const t = todos[id];
+        if (!t) return;
+        todos[id].done = !t.done;
+        render();
+        fbPatch(id, { done: todos[id].done });
+      }
+
+      // ── Edit ──
+      function startEdit(id) {
+        editingId = id;
+        render();
+        setTimeout(() => {
+          const inp = document.getElementById("edit-" + id);
+          if (inp) {
+            inp.focus();
+            inp.select();
+          }
+        }, 30);
+      }
+      async function saveEdit(id) {
+        const inp = document.getElementById("edit-" + id);
+        if (inp) {
+          const text = inp.value.trim();
+          if (text) await fbPatch(id, { text });
+        }
+        editingId = null;
+        render();
+      }
+
+      // ── Delete ──
+      async function remove(id) {
+        delete todos[id];
+        render();
+        fbDelete(id);
+      }
+
+      // ── Clear done ──
+      async function clearDone() {
+        const keys = Object.keys(todos).filter((k) => todos[k].done);
+        await Promise.all(keys.map((k) => fbDelete(k)));
+      }
+
+      // ── Render ──
+      function render() {
+        const all = Object.entries(todos)
+          .map(([id, t]) => ({ id, ...t }))
+          .sort((a, b) => b.ts - a.ts);
+
+        const visible = all.filter((t) => {
+          if (currentFilter === "him") return t.owner === "him";
+          if (currentFilter === "her") return t.owner === "her";
+          if (currentFilter === "open") return !t.done;
+          if (currentFilter === "done") return t.done;
+          return true;
+        });
+
+        const container = document.getElementById("list-container");
+
+        if (!visible.length) {
+          container.innerHTML = `<div class="empty"><div class="empty-icon">✨</div>Nothing here yet — add something!</div>`;
+        } else {
+          const open = visible.filter((t) => !t.done);
+          const done = visible.filter((t) => t.done);
+
+          let html = "";
+          if (open.length) {
+            html += `<div class="section-head">To do (${open.length})</div><div class="todo-list">`;
+            html += open.map((t) => itemHTML(t)).join("");
+            html += "</div>";
+          }
+          if (done.length) {
+            html += `<div class="section-head" style="margin-top:16px;">Done (${done.length})</div><div class="todo-list">`;
+            html += done.map((t) => itemHTML(t)).join("");
+            html += "</div>";
+          }
+          container.innerHTML = html;
+        }
+
+        // Stats
+        document.getElementById("stats").style.display = all.length
+          ? "flex"
+          : "none";
+        document.getElementById("stat-total").textContent = all.length;
+        document.getElementById("stat-open").textContent = all.filter(
+          (t) => !t.done
+        ).length;
+        document.getElementById("stat-done").textContent = all.filter(
+          (t) => t.done
+        ).length;
+        document.getElementById("stat-him").textContent = all.filter(
+          (t) => t.owner === "him"
+        ).length;
+        document.getElementById("stat-her").textContent = all.filter(
+          (t) => t.owner === "her"
+        ).length;
+      }
+
+      function itemHTML(t) {
+        const isEditing = editingId === t.id;
+        const doneClass = t.done ? " done-item" : "";
+        const checkClass = t.done
+          ? t.owner === "him"
+            ? " him-done"
+            : " her-done"
+          : "";
+        const textClass = t.done ? " done-text" : "";
+        const badgeClass = t.owner === "him" ? "badge-him" : "badge-her";
+        const ownerLabel = t.owner === "him" ? "Him" : "Her";
+        const date = new Date(parseInt(t.ts)).toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+        });
+
+        const textPart = isEditing
+          ? `<input class="item-edit" id="edit-${t.id}" value="${(
+              t.text || ""
+            ).replace(/"/g, "&quot;")}"
            onblur="saveEdit('${t.id}')"
-           onkeydown="if(event.key==='Enter')saveEdit('${t.id}');if(event.key==='Escape'){editingId=null;render()}" />`
-      : `<div class="item-text${textClass}">${escHtml(t.text)}</div>`;
+           onkeydown="if(event.key==='Enter')saveEdit('${
+             t.id
+           }');if(event.key==='Escape'){editingId=null;render()}" />`
+          : `<div class="item-text${textClass}">${escHtml(t.text)}</div>`;
 
-    const actions = isEditing
-      ? `<button class="ia-btn save-btn" onclick="saveEdit('${t.id}')">✓</button>`
-      : `<button class="ia-btn" onclick="startEdit('${t.id}')">✎</button>
+        const actions = isEditing
+          ? `<button class="ia-btn save-btn" onclick="saveEdit('${t.id}')">✓</button>`
+          : `<button class="ia-btn" onclick="startEdit('${t.id}')">✎</button>
          <button class="ia-btn danger" onclick="remove('${t.id}')">✕</button>`;
 
-    return `
+        return `
       <div class="todo-item${doneClass}">
         <div class="check-wrap">
           <div class="check${checkClass}" onclick="toggle('${t.id}')">
@@ -594,17 +801,20 @@
         </div>
         <div class="item-actions">${actions}</div>
       </div>`;
-  }
+      }
 
-  function escHtml(s) {
-    return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
+      function escHtml(s) {
+        return (s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
 
-  // ── Boot ──
-  initApp();
-</script>
+      // ── Boot ──
+      initApp();
+    </script>
 
-<!--
+    <!--
 ═══════════════════════════════════════════════════════════
   HOW TO SET UP (free, takes 3 minutes)
 ═══════════════════════════════════════════════════════════
@@ -623,5 +833,5 @@ Both of you open it, paste the same Firebase URL once,
 and you'll see each other's tasks in real time. ♥
 ═══════════════════════════════════════════════════════════
 -->
-</body>
+  </body>
 </html>
